@@ -1,0 +1,127 @@
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("../assets/fonts/NotoSansArabic-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Arabic";
+  src: url("../assets/fonts/NotoSansArabic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Naskh Arabic";
+  src: url("../assets/fonts/NotoNaskhArabic-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --ink: #172f23;
+  --green: #23563c;
+  --leaf: #42734d;
+  --muted: #475d4f;
+  --paper: #faf7ed;
+  --line: #dedaca;
+  --sage: #e9eee0;
+  --white: #fffdf6;
+  --display: "Noto Naskh Arabic", Georgia, serif;
+  font-family: "Noto Sans Arabic", Tahoma, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 100%;
+  line-height: 1.85;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, p { margin: 0; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #a04e19; outline-offset: 5px; }
+[id] { scroll-margin-block-start: 1rem; }
+.wrap { width: min(1240px, calc(100% - clamp(2rem, 9vw, 9rem))); margin-inline: auto; }
+.skip { position: absolute; inset-block-start: .75rem; inset-inline-start: 1rem; z-index: 10; padding: .5rem 1rem; background: var(--white); }
+.skip:not(:focus) { clip-path: inset(50%); }
+.site-header { border-block-end: 1px solid var(--line); background: var(--white); }
+.header-row, .footer-row { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; flex-wrap: wrap; }
+.header-row { min-height: 80px; padding-block: .45rem; }
+.brand { display: inline-flex; align-items: center; gap: .7rem; font: 700 1.65rem/1.5 var(--display); text-decoration: none; }
+.brand img { object-fit: contain; }
+.site-header nav { display: flex; gap: .15rem clamp(.75rem, 3vw, 2.6rem); flex-wrap: wrap; }
+.site-header nav a { min-height: 44px; display: inline-grid; place-items: center; font-weight: 700; text-decoration: none; }
+.site-header nav a:hover, .site-footer a:hover { text-decoration: underline; text-underline-offset: .4em; }
+
+.hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(1.6rem, 5vw, 5rem); padding-block: clamp(2rem, 5vw, 5rem); }
+.eyebrow { font-weight: 700; color: var(--green); font-size: clamp(.9rem, 1.55vw, 1.06rem); margin-block-end: .8rem; }
+.eyebrow span { color: #946126; margin-inline: .35rem; }
+h1, h2 { font-family: var(--display); }
+.hero h1 { font-size: clamp(3rem, 6.5vw, 6.2rem); line-height: 1.14; }
+.hero h1 em { color: var(--leaf); font-style: normal; }
+.unit { padding-inline-start: 1rem; border-inline-start: 3px solid #a57531; margin-block: 1.5rem; }
+.unit p:first-child { font: 700 clamp(1.5rem, 2.5vw, 2.2rem)/1.45 var(--display); }
+.unit p + p { color: var(--muted); }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: 1.25rem; min-height: 52px; padding: .55rem 1.5rem; border-radius: 100vw; background: var(--green); color: var(--white); font-weight: 700; font-size: 1.1rem; text-decoration: none; }
+.button:hover { background: #153c29; }
+.credits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem 1.3rem; margin-block-start: 1.6rem; padding-block-start: .95rem; border-block-start: 1px solid var(--line); }
+.credits span, .credits strong { display: block; }
+.credits span { color: var(--muted); font-size: .86rem; }
+.credits strong { font-size: 1rem; }
+.hero-visual { min-width: 0; position: relative; aspect-ratio: 1 / 1.04; isolation: isolate; overflow: hidden; border-radius: 50% 50% 1.5rem 1.5rem / 41% 41% 1.5rem 1.5rem; background: #c4d8a2 url("../assets/images/scenes/orchard-growth.webp") 28% center / cover no-repeat; border: 6px solid var(--white); box-shadow: 0 0 0 1px #d5d9bf, 0 16px 36px #303e201b; }
+.hero-visual::after { content: ""; position: absolute; inset: auto 0 0; height: 17%; background: linear-gradient(transparent, #203d2863); pointer-events: none; }
+.teacher { position: absolute; height: 119%; width: auto; max-width: none; bottom: -35%; left: 57%; transform: translateX(-50%); }
+
+.orchard { background: var(--sage); border-block: 1px solid #d8e0cb; padding-block: clamp(2.4rem, 6vw, 5rem); }
+.section-head { text-align: center; margin-block-end: 1.75rem; }
+h2 { font-size: clamp(2.25rem, 5vw, 3.45rem); line-height: 1.3; }
+.section-head p { color: var(--muted); margin-block-start: .45rem; }
+.trail { width: min(100%, 730px); aspect-ratio: 1792 / 2400; margin-inline: auto; position: relative; background: #87b749 url("../assets/images/maps/orchard-trail.webp") center / cover no-repeat; border-radius: 1.5rem; box-shadow: 0 0 0 1px #638749, 0 18px 48px #263d2628; }
+.trail ol, .destinations ul { list-style: none; padding: 0; margin: 0; }
+.trail li { position: absolute; top: var(--y); left: var(--x); width: 38%; transform: translate(-50%, -62%); }
+.trail a { display: flex; flex-direction: column; align-items: center; text-decoration: none; width: fit-content; max-width: 100%; margin-inline: auto; border-radius: .8rem; }
+.trail img { width: clamp(39px, 13vw, 123px); filter: drop-shadow(0 4px 3px #24401f70); }
+.trail a span { display: flex; align-items: center; justify-content: center; gap: .35rem; min-height: 44px; padding: .25rem .55rem; max-width: 100%; line-height: 1.5; font: 700 clamp(.91rem, 3.7vw, 1.38rem)/1.35 var(--display); text-align: center; border-radius: .75rem; background: var(--white); color: var(--ink); border: 1px solid #63754b; }
+.trail b { display: grid; place-items: center; flex: 0 0 1.35em; min-height: 1.35em; background: var(--green); color: white; border-radius: 50%; }
+.trail a:hover span, .trail a:focus-visible span { background: #fff0ca; }
+.trail a:focus-visible { outline-color: #5b230a; outline-offset: 2px; }
+
+.destinations { padding-block: clamp(2.5rem, 6vw, 5rem); }
+.destinations ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1rem; }
+.destinations a { text-decoration: none; display: grid; justify-items: center; grid-template-rows: 105px 1fr auto; gap: .5rem; height: 100%; padding: 1rem .65rem .75rem; background: var(--white); border: 1px solid var(--line); border-radius: 1rem; text-align: center; font-weight: 700; }
+.destinations img { height: 100%; width: 100%; object-fit: contain; border-radius: .6rem; }
+.destinations a:hover { border-color: var(--green); background: var(--sage); }
+.destinations i { font-style: normal; color: var(--green); }
+
+.detail-main { min-height: 70vh; padding-block: clamp(2rem, 6vw, 5rem); }
+.detail { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(1rem, 5vw, 4rem); align-items: center; padding: clamp(1.25rem, 5vw, 4rem); border: 1px solid var(--line); border-radius: 1.5rem; background: var(--white); }
+.detail + .detail { margin-block-start: 1.5rem; }
+.detail h1 { font-size: clamp(2.2rem, 5vw, 4rem); line-height: 1.35; }
+.detail p { margin-block-start: .75rem; }
+.detail .button { margin-block-start: 1.5rem; }
+.detail-art { display: grid; align-items: center; min-height: 200px; padding: 1.4rem; background: var(--sage); border-radius: 1rem; }
+.detail-art img { width: 100%; max-height: 310px; object-fit: contain; border-radius: .6rem; }
+.audio-slot { margin-block-start: 1rem; }
+audio { display: block; width: min(100%, 340px); margin-block-start: .4rem; }
+.site-footer { background: var(--ink); color: var(--white); padding-block: 1.15rem; }
+.site-footer a { min-height: 44px; display: inline-grid; place-items: center; }
+
+@media (max-width: 900px) { .destinations ul { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 700px) {
+  .hero, .detail { grid-template-columns: 1fr; }
+  .hero { gap: 1.65rem; }
+  .hero-visual { width: min(100%, 510px); justify-self: center; }
+  .header-row { min-height: 66px; }
+  .detail-art { min-height: 135px; }
+  .detail-art img { max-height: 160px; }
+}
+@media (max-width: 520px) {
+  .site-header nav { font-size: .85rem; }
+  .destinations ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .trail li { width: 42%; }
+  .trail img { width: clamp(24px, 7.5vw, 39px); }
+  .trail a span { padding-inline: .3rem; }
+}
+@media (max-width: 360px) {
+  .trail img { width: 19px; }
+  .trail a span { font-size: .85rem; }
+}

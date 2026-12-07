@@ -1,0 +1,3 @@
+# Attribution for quran.json
+
+Surah an-Nahl (16), verses 5–14. The Arabic Uthmani text fields were copied without edits from [quran-json 3.1.2](https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran.json), assembled by [Risan Bagja Pradana](https://risanb.com). The package's [versioned documentation](https://cdn.jsdelivr.net/npm/quran-json@3.1.2/README.md) attributes the Arabic text to [The Noble Qur'an Encyclopedia](https://quranenc.com/en/home) and identifies a [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) licence. This attribution concerns the Arabic text data. The project's pre-existing recitation MP3 is used separately and unchanged.
