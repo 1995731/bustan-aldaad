@@ -13,13 +13,23 @@ if (state.profile?.name) {
     "أَهْلًا بِكَ، ",node("bdi",{},state.profile.name)));
 }
 const cards = document.querySelector("#station-cards");
+const goals = document.querySelector("#goal-cards");
+const goalTitles = {
+  listening:"أفهم ما أسمع", reading:"أفهم ما أقرأ", grammar:"أميز أقسام الكلمة",
+  spelling:"أكتب لام التعريف", handwriting:"أتدرب على خط النسخ", expression:"أعبر بجملة سليمة",
+};
 for (const [id, name] of Object.entries(trees)) {
   const [stage, label] = growth(id);
+  const goalArt = img("stations/" + id + "-tree.webp", "", "goal-art");
+  goalArt.loading = "lazy";
+  goals.append(node("li",{"data-station":id},goalArt,
+    node("div",{},node("h3",{},goalTitles[id]),paragraph(skills[id].goal),
+      node("a",{href:"sections.html#"+id},name+" ←"))));
   const titleId = "station-" + id;
   const art = img("stations/" + id + "-tree.webp", "", "station-art");
   art.loading = "lazy";
   const action = stage === "seed" ? "ابدأ المحطة" : stage === "fruit" ? "راجع المحطة" : "تابع المحطة";
-  cards.append(node("li", {}, node("article", {class:"station-card","aria-labelledby":titleId},
+  cards.append(node("li", {}, node("article", {class:"station-card","data-station":id,"aria-labelledby":titleId},
     node("div",{class:"station-meta"},
       node("span",{},skills[id].title),
       node("span",{class:"station-status","data-growth":stage},label)),
@@ -43,7 +53,9 @@ const mapButtons = node("div",{class:"actions map-actions"},
   node("a",{class:"button secondary",href:"sections.html#diagnostic"},"اكتشف قدراتك"));
 cards.before(mapButtons);
 
-document.querySelector("#journey-progress").value = medals();
+document.querySelector("#dashboard-percent").textContent = arabic(Math.round(100*medals()/Object.keys(trees).length))+"٪";
+document.querySelector("#dashboard-stars").textContent = arabic(stars());
+document.querySelector("#dashboard-fruit").textContent = arabic(medals());
 const resume = document.querySelector("#continue");
 if (state.current) resume.href = "sections.html#" + state.current;
 const form = document.querySelector("#welcome-form");

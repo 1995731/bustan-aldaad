@@ -86,7 +86,16 @@ export function player(id, { transcript = true } = {}) {
     }, true);
     mute.setAttribute("aria-pressed", String(audio.muted));
     audio.addEventListener("volumechange", () => mute.setAttribute("aria-pressed", String(audio.muted)));
-    panel.append(node("strong", {}, label), audio, node("div", { class:"actions" }, replay, mute));
+    panel.append(node("strong", {}, label), audio);
+    const controls = node("div", {class:"actions"}, replay, mute);
+    if (quran) {
+      controls.prepend(button("تشغيل التلاوة",()=>audio.play().catch(()=>{}),true));
+      controls.append(button("وقفة",()=>audio.pause(),true),button("إيقاف",()=>{
+        audio.pause();
+        audio.currentTime = 0;
+      },true),node("label",{},node("input",{type:"checkbox",onchange:event=>{audio.loop=event.target.checked;}}),"تكرار"));
+    }
+    panel.append(controls);
   }
   if (transcript && text) {
     panel.append(node("details", {}, node("summary", {}, "النَّصُّ الْمَكْتُوبُ"),

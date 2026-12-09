@@ -14,6 +14,8 @@
 
 ## لقطات من الموقع
 
+- [الرئيسية المحدّثة](screenshots/dashboard-home.png) · [الأهداف](screenshots/dashboard-goals.png) · [خريطة البستان](screenshots/dashboard-map.png) · [ساحة الألعاب](screenshots/dashboard-games.png) · [لوحة إنجازي](screenshots/dashboard-achievements.png)
+
 - [واجهة الترحيب الجديدة](screenshots/welcome-reference.png) · [خريطة البستان](screenshots/map.png)
 - [القصة](screenshots/review-story.png) · [الاختبار القبلي](screenshots/review-diagnostic.png) · [واحة الألعاب](screenshots/review-games.png)
 - [تقرير الأداء ببيانات اختبار](screenshots/results.png) · [دليل المعلم](screenshots/review-teacher.png) · [المراجع](screenshots/review-references.png)

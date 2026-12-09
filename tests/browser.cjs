@@ -207,11 +207,11 @@ async function run() {
     if (process.env.BUSTAN_CAPTURE) {
       await open("index.html");
       await page.screenshot({path:"docs/screenshots/home.png"});
-      await page.locator(".garden-map > summary").click();
+      await page.locator(".garden-map").evaluate(el=>{el.open=true;});
       await page.locator(".trail").screenshot({path:"docs/screenshots/map.png"});
     }
     assert.deepEqual(errors,[]);
-    console.log("Browser checks passed: 6 stations × 3 routes, resume, audio playback and gate, assessment and rubric, all 12 game levels, report export, certificate/PDF, 4 RTL widths.");
+    console.log("Browser checks passed: 6 stations × 3 routes, resume, audio playback and gate, assessment and rubric, all quiz game levels, report export, certificate/PDF, 4 RTL widths.");
   } finally { await browser.close(); }
 }
 run().catch(error=>{console.error(error);process.exitCode=1;});

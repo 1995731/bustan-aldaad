@@ -259,12 +259,12 @@ function handwriting() {
 }
 function expression() {
   const reminders = ["اخترتُ عنوانًا مناسبًا.","رتبتُ الأفكار.","راجعتُ الترقيم."];
-  const input = node("textarea",{rows:"7",maxlength:"2500","aria-label":"فِقْرَتِي",oninput:event=>{state.writing=event.target.value;save();}},state.writing);
+  const input = node("textarea",{id:"writing-draft",rows:"7",maxlength:"2500",placeholder:"اكتب أفكارك هنا",oninput:event=>{state.writing=event.target.value;save();}},state.writing);
   const printed = paragraph(state.writing);
   printed.className="print-only";
   input.addEventListener("input",()=>{printed.textContent=input.value;});
   return node("div",{class:"printing-area"},heading("h3","اكتب جملتين وعنوانًا"),paragraph("اكتب جملتين عن موقف ترحم فيه حيوانًا، ثم ضع عنوانًا قصيرًا يعبّر عن الفكرة."),
-    input,printed,node("fieldset",{},heading("legend","أُرَاجِعُ عَمَلِي"),
+    node("label",{for:"writing-draft"},"مسودتي"),input,printed,node("fieldset",{},heading("legend","أُرَاجِعُ عَمَلِي"),
       reminders.map((text,index)=>{
         const check = node("input",{type:"checkbox",onchange:()=>{
           if (!Array.isArray(state.selfChecks.expression)) state.selfChecks.expression = [];
@@ -368,11 +368,14 @@ function station(id) {
     if (stage<=1) {
       const lesson = card(heading("h2","نتعلّم معًا"),
         paragraph(notes.detail || skill.lesson),player(id),
-        node("div",{class:"lesson-example"},heading("h3","مثال تطبيقي"),paragraph(skill.example)),
+        node("div",{class:"lesson-example"},heading("h3","مثال تطبيقي"),paragraph(notes.example || skill.example)),
         lessonMedia(id,1));
       if (notes.terms) lesson.append(heading("h3",id === "reading" ? "بطاقات المفردات" : "أمثلة للمراجعة"),
         node("div",{class:"lesson-terms"},notes.terms.map(([word,meaning]) =>
           node("details",{},node("summary",{},word),paragraph(meaning)))));
+      if (id === "reading") lesson.append(actions(
+        link("طابق الكلمات بمعانيها",screen("game-vocabulary")),
+        link("صنّف الأسماء من الآيات",screen("game-verse-nouns"))));
       if (notes.game) lesson.append(link(notes.gameName,screen("game-"+notes.game)));
       if (notes.situation) lesson.append(node("div",{class:"lesson-example"},heading("h3","موقف التعبير"),
         paragraph(notes.situation),button("أكمل أحداث القصة",()=>jump(3),true)));
@@ -428,9 +431,20 @@ function station(id) {
 }
 
 function gamesPage() {
-  const body=scene("وَاحَةُ الْأَلْعَابِ التَّعْلِيمِيَّةِ",{voice:"games",art:"scenes/orchard-puzzles.webp"});
-  body.append(node("div",{class:"game-grid"},Object.entries(games).map(([id,game])=>
-    card(img("scenes/"+game.art),heading("h2",game.title),link("ادْخُلِ اللُّعْبَةَ",screen("game-"+id))))),back());
+  const body=scene("ساحة الألعاب اللغوية",{voice:"games",showTeacher:false});
+  main.querySelector(".scene-hero").classList.add("dashboard-page-title");
+  const drawing = {title:"ارسم حرفك", description:"تتبّع الجيم والحاء وقارن رسمك بالنموذج."};
+  const order = ["harvest","word-baskets","sun-moon","vocabulary","quill","detective","missing-word","draw","verse-nouns"];
+  body.append(paragraph("العب لتتمرّن على مهارات الوحدة، وتابع نجومك في لوحة الإنجاز."),
+    node("div",{class:"language-games"},order.map(id=>{
+      const game = id === "draw" ? drawing : games[id];
+      return node("article",{class:"card"},heading("h2",game.title),paragraph(game.description),
+        link("العب الآن",screen("game-"+id)));
+    })),back());
+}
+function drawingGame() {
+  const body=scene("ارسم حرفك",{showTeacher:false});
+  body.append(card(handwriting()),link("العودة إلى ساحة الألعاب",screen("games")));
 }
 function gamePage(id) {
   const game=games[id];
@@ -438,8 +452,8 @@ function gamePage(id) {
   function launch(level) {
     stopAudio();
     const selected=game.pools[level];
-    body.replaceChildren(quiz(selected,{resources: () => id === "detective" ?
-      node("details",{},node("summary",{},"الرُّجُوعُ إِلَى النَّصِّ"),level ? quran() : player("listening-story")) : null,
+    body.replaceChildren(quiz(selected,{
+      resources: () => id === "missing-word" && level === 0 ? paragraph(expressionCloze.passage) : null,
       onDone(results,area){
       const points=results.filter(r=>r.correct).length;
       const earned=points===results.length ? 3 : points>=Math.ceil(results.length/2) ? 2 : points ? 1 : 0;
@@ -450,13 +464,28 @@ function gamePage(id) {
         paragraph("النُّجُومُ: "+arabic(earned)),actions(button("أَعِدِ الْمُحَاوَلَةَ",()=>launch(level)),link("الْعَوْدَةُ إِلَى الْوَاحَةِ",screen("games"))));
     }}), link("الْعَوْدَةُ إِلَى الْوَاحَةِ",screen("games")));
   }
-  body.append(card(paragraph(voices[id]),actions(button("ابْدَأِ الْمُسْتَوَى الْأَوَّلَ",()=>launch(0)),button("ابْدَأِ الْمُسْتَوَى الثَّانِيَ",()=>launch(1),true))),
+  body.append(card(paragraph(voices[id] || game.description),actions(button("ابْدَأِ الْمُسْتَوَى الْأَوَّلَ",()=>launch(0)),button("ابْدَأِ الْمُسْتَوَى الثَّانِيَ",()=>launch(1),true))),
     link("الْعَوْدَةُ إِلَى الْوَاحَةِ",screen("games")));
 }
 function achievement() {
-  const body=scene("سَلَّةُ الْإِنْجَازِ",{voice:hasNewAudio("achievements") ? "achievements" : null,art:"rewards/wicker-basket.webp"});
+  const body=scene("لوحة إنجازي",{voice:hasNewAudio("achievements") ? "achievements" : null,showTeacher:false});
+  main.querySelector(".scene-hero").classList.add("dashboard-page-title");
+  const visited = keys.filter(id=>state.visits[id]).length;
+  function assessmentResult(label, assessment) {
+    const scores = keys.map(id=>assessment?.skills[id]).filter(isScore);
+    return node("p",{},node("strong",{},label+" · "),scores.length
+      ? percent(Math.round(scores.reduce((sum,n)=>sum+n,0)/scores.length))+" — متوسط "+arabic(scores.length)+" من ٦ مهارات"
+      : "لم يُسلّم");
+  }
+  body.append(node("div",{class:"dashboard-stats achievement-stats"},
+    [[percent(Math.round(medals()*100/keys.length)),"إتقان الوحدة"],[arabic(stars()),"النجوم"],
+      [arabic(visited),"المحطات التي زرتها"],[arabic(medals()),"الثمار"]].map(([value,label])=>
+      node("div",{},node("strong",{},value),node("span",{},label)))),
+    card(heading("h2","تطوّري في الاختبارين"),assessmentResult("القبلي",state.diagnostic),
+      assessmentResult("البعدي",state.assessment),actions(link("ابدأ القبلي",screen("diagnostic")),
+        link("ابدأ البعدي",screen("assessment")),link("تفاصيل الأداء",screen("results")))));
   const report=node("p",{role:"status"});
-  body.append(card(heading("h2",(state.profile?.name ? state.profile.name+" — " : "")+arabic(medals())+" مِنْ ٦ ثِمَارٍ"),
+  body.append(card(heading("h2","مستواي في كل مهارة"),heading("h3",(state.profile?.name ? state.profile.name+" — " : "")+arabic(medals())+" مِنْ ٦ ثِمَارٍ"),
     meter(medals(),6,"الثِّمَارُ الْمُكْتَسَبَةُ"),
     paragraph("التَّقَدُّمُ: "+percent(Math.round(medals()*100/6))+" · النُّجُومُ: "+arabic(stars())),
     stars() ? img("rewards/gold-star.jpg","","reward-icon") : null,
@@ -464,7 +493,11 @@ function achievement() {
     node("ul",{class:"fruit-grid"},keys.map(id=>node("li",{},node("button",{type:"button",class:state.mastery[id]?"fruit-tile":"fruit-tile pending",
       onclick:()=>{report.textContent=skills[id].title+" — "+(state.mastery[id]?"مُكْتَمِلَةٌ":"تَحْتَاجُ إِلَى اسْتِكْمَالٍ");}},fruitArt(id),skills[id].fruit),
     node("a",{href:screen(id)},skills[id].title),paragraph(state.mastery[id]?"مُكْتَمِلَةٌ":"تَحْتَاجُ إِلَى اسْتِكْمَالٍ")))),
-    report,actions(back(),link("شَهَادَةُ إِنْجَازِي",screen("certificate")),link("إِلَى لِقَاءٍ جَدِيدٍ",screen("farewell")))));
+    report,actions(back(),link("شَهَادَةُ إِنْجَازِي",screen("certificate")),link("إِلَى لِقَاءٍ جَدِيدٍ",screen("farewell")))),
+    card(heading("h2","ماذا أفعل الآن؟"),
+      paragraph(state.diagnostic ? "تابع المحطات التي تحتاج إلى تدريب، ثم راجع نتيجتك في التقويم البعدي." : "ابدأ التقويم القبلي حتى تحصل على توصيات تناسب مهاراتك."),
+      link(state.diagnostic ? "خريطة البستان" : "ابدأ التقويم القبلي",state.diagnostic ? home : screen("diagnostic"))));
+
 }
 function certificate() {
   const date = canCertify(state) ? state.certificate : null;
@@ -506,6 +539,7 @@ function navigate() {
   else if (id === "profile") profile();
   else if (id === "diagnostic" || id === "assessment") assessment(id==="assessment");
   else if (id === "games") gamesPage();
+  else if (id === "game-draw") drawingGame();
   else if (id.startsWith("game-") && Object.hasOwn(games,id.slice(5))) gamePage(id.slice(5));
   else if (id === "achievements") achievement();
   else if (id === "certificate") certificate();

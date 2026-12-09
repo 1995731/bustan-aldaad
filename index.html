@@ -12,45 +12,48 @@
   <script type="module" src="js/home.js"></script>
 <link rel="stylesheet" href="css/settings.css">
 <script type="module" src="js/settings.js"></script>
+<link rel="stylesheet" href="css/dashboard.css">
 </head>
 <body>
 <a class="skip" href="#main">تَخَطَّ إِلَى الْمُحْتَوَى</a>
+<header class="site-header dashboard-header"><div class="wrap header-row">
+    <a class="brand" href="./"><img src="assets/images/identity/book-tree-logo.webp" alt="" width="36" height="36">بستان الضاد</a>
+    <nav aria-label="التنقل الرئيسي">
+      <a href="./">الرئيسية</a><a href="./#goals">الأهداف</a><a href="./#orchard">خريطة البستان</a>
+      <a href="sections.html#games">ساحة الألعاب</a><a href="sections.html#achievements">إنجازي</a>
+    </nav>
+    <button id="mute" class="quiet" type="button" aria-label="كتم الصوت" aria-pressed="false">الصوت</button>
+    <button class="quiet" type="button" data-settings aria-haspopup="dialog">الإعدادات</button>
+  </div></header>
 <main id="main" tabindex="-1">
-  <section class="welcome" aria-labelledby="title">
-    <div class="welcome-cover">
-      <img class="welcome-art" src="assets/images/references/welcome-mockup.jpg" width="1792" height="2390" alt="معلمة تحمل كتابًا في بستان يطل على القدس">
-      <h1 class="visually-hidden" id="title">رحلة في بستان الضاد</h1>
-      <p class="visually-hidden">من الفقد التعليمي إلى الإتقان اللغوي. اللغة العربية للصف الخامس الأساسي، الوحدة الأولى: عظمة الخالق.</p>
-      <nav aria-label="أدوات الترحيب">
-        <button id="mute" class="cover-control cover-audio" type="button" aria-label="كتم الصوت" aria-pressed="false"></button>
-        <a class="cover-control cover-guide" href="teacher-guide.html" aria-label="دليل المعلم"></a>
-        <button class="cover-control cover-settings" type="button" data-settings aria-label="الإعدادات" aria-haspopup="dialog"></button>
-      </nav>
-      <form class="welcome-form" id="welcome-form" action="sections.html#story">
-        <div class="welcome-name">
-          <label class="visually-hidden" for="learner-name">اسم الطالب (اختياري)</label>
-          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M4 22v-1a8 8 0 0 1 16 0v1Z"/></svg>
-          <input id="learner-name" autocomplete="off" maxlength="32" placeholder="اكتب اسمك هنا…">
-        </div>
-        <button class="cover-control cover-start" id="start-story" type="submit"><span class="visually-hidden">ابدأ رحلتك في البستان</span></button>
+  <section class="wrap dashboard-intro" aria-labelledby="title">
+    <div class="dashboard-picture"><img src="assets/images/identity/rafiq.svg" alt="رفيق الضاد"></div>
+    <div class="dashboard-copy">
+      <p class="dashboard-kicker">الوحدة الأولى · عظمة الخالق</p>
+      <h1 id="title">رحلة في<br>بستان الضاد</h1>
+      <p><strong>نزرع المعرفة، نستعيد المهارة، ونحصد الإتقان.</strong></p>
+      <p>مغامرة في ست محطات لنقرأ ونكتب ونستمع ونتقن مهارات اللغة العربية.</p>
+      <form id="welcome-form" action="sections.html#story">
+        <label for="learner-name">اسمك الأول أو اسم مستعار (اختياري)</label>
+        <input id="learner-name" autocomplete="off" maxlength="32" placeholder="اكتب اسمك هنا…">
+        <div class="actions hero-actions"><button class="button" id="start-story" type="submit">ابدأ رحلتك</button>
+          <a class="button secondary" id="continue" href="sections.html#diagnostic">تابع رحلتك</a></div>
       </form>
     </div>
-    <div class="welcome-support wrap">
-      <p class="motto">معًا نعيد الحياة إلى اللغة العربية</p>
-      <div class="actions hero-actions"><a class="button secondary" id="continue" href="sections.html#diagnostic">تابع رحلتك</a>
-        <a class="button secondary" href="#orchard">خريطة البستان</a></div>
-      <p><label for="journey-progress">تقدمك في الرحلة</label> <progress id="journey-progress" value="0" max="6"></progress></p>
-      <div class="credits"><p>إعداد الطالبة: فاطمة نعيم قبلان</p><p>إشراف الأستاذ الدكتور: مجدي عقل</p></div>
-    </div>
   </section>
+  <div class="wrap dashboard-stats" aria-label="تقدم الرحلة">
+    <div><strong>٦</strong><span>محطات للتعلّم</span></div>
+    <div><strong id="dashboard-percent">٠٪</strong><span>إتقان الوحدة</span></div>
+    <div><strong id="dashboard-stars">٠</strong><span>النجوم</span></div>
+    <div><strong id="dashboard-fruit">٠</strong><span>الثمار</span></div>
+  </div>
   <section class="orchard" id="orchard" aria-labelledby="map-title">
     <div class="wrap">
       <div class="section-head">
         <h2 id="map-title">محطات البستان</h2>
         <p>اختر شجرة لتبدأ التعلّم أو تتابع من حيث توقفت.</p>
       </div>
-      <ol id="station-cards" class="station-cards" aria-label="المحطات الست"></ol>
-      <details class="garden-map">
+      <details class="garden-map" open>
         <summary>شاهد خريطة البستان المصوّرة</summary>
         <nav class="trail" aria-label="مَحَطَّاتُ الْبُسْتَانِ">
         <ol>
@@ -93,7 +96,12 @@
         </ol>
         </nav>
       </details>
+      <ol id="station-cards" class="station-cards" aria-label="المحطات الست"></ol>
     </div>
+  </section>
+  <section class="wrap dashboard-goals" id="goals" aria-labelledby="goals-title">
+    <div class="section-head"><h2 id="goals-title">ماذا سأتعلم؟</h2><p>في نهاية الرحلة تستطيع إظهار هذه المهارات في الاستماع والقراءة والكتابة.</p></div>
+    <ol id="goal-cards" class="goal-cards"></ol>
   </section>
   <section class="wrap destinations" aria-labelledby="dest-title">
     <div class="section-head"><h2 id="dest-title">مَرَافِقُ الْبُسْتَانِ</h2></div>
@@ -105,8 +113,13 @@
       <li><a href="about.html"><img src="assets/images/sections/project-laptop.webp" alt="" loading="lazy"><span>عَنِ الْمَشْرُوعِ</span><i aria-hidden="true">←</i></a></li>
     </ul>
   </section>
+  <section class="wrap welcome-support" aria-label="بيانات المشروع">
+    <p class="motto">معًا نعيد الحياة إلى اللغة العربية</p>
+    <div class="credits"><p>إعداد الطالبة: فاطمة نعيم قبلان</p><p>إشراف الأستاذ الدكتور: مجدي عقل</p></div>
+    <details><summary>عرض الصورة الأصلية للترحيب</summary><img loading="lazy" src="assets/images/references/welcome-mockup.jpg" alt="الغلاف المصوّر لرحلة في بستان الضاد"></details>
+  </section>
 </main>
-<footer class="site-footer"><div class="wrap footer-row"><span>رِحْلَةٌ فِي بُسْتَانِ الضَّادِ</span><a href="about.html">عن المشروع</a><a href="references.html">المراجع والمصادر</a><a href="sections.html#results">تقرير الأداء</a></div></footer>
+<footer class="site-footer"><div class="wrap footer-row"><span>رِحْلَةٌ فِي بُسْتَانِ الضَّادِ</span><a href="teacher-guide.html">دليل المعلم</a><a href="about.html">عن المشروع</a><a href="references.html">المراجع والمصادر</a><a href="sections.html#results">تقرير الأداء</a></div></footer>
   <div class="gate-transition" hidden aria-hidden="true"><i></i><i></i></div>
 </body>
 </html>
