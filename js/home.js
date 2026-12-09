@@ -47,16 +47,20 @@ for (const anchor of container.querySelectorAll("a")) {
   if (state.mastery[id]) anchor.append(img("rewards/"+id+".webp","","map-fruit"));
   if (state.mastery[id]) anchor.dataset.mastered = "";
 }
-const mapButtons = node("div",{class:"actions map-actions"},
-  node("span",{class:"garden-stars","aria-label":arabic(stars())+" نجوم"},"★ "+arabic(stars())),
-  node("a",{class:"button secondary",href:"sections.html#achievements"},"سلة الإنجاز"),
-  node("a",{class:"button secondary",href:"sections.html#diagnostic"},"اكتشف قدراتك"));
-cards.before(mapButtons);
+const goalsSection = document.querySelector("#goals");
+function openLinkedGoals() {
+  if (location.hash === "#goals") goalsSection.open = true;
+}
+window.addEventListener("hashchange",openLinkedGoals);
+document.querySelector('a[href="./#goals"]').addEventListener("click",()=>{goalsSection.open=true;});
+openLinkedGoals();
+cards.before(node("div",{class:"map-actions"},
+  node("a",{class:"button secondary",href:"sections.html#diagnostic"},"اكتشف قدراتك")));
 
 document.querySelector("#dashboard-percent").textContent = arabic(Math.round(100*medals()/Object.keys(trees).length))+"٪";
 document.querySelector("#dashboard-stars").textContent = arabic(stars());
-document.querySelector("#dashboard-fruit").textContent = arabic(medals());
 const resume = document.querySelector("#continue");
+resume.hidden = !state.current;
 if (state.current) resume.href = "sections.html#" + state.current;
 const form = document.querySelector("#welcome-form");
 const nameField = document.querySelector("#learner-name");

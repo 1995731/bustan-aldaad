@@ -1,0 +1,63 @@
+@media screen {
+  :root:not([data-theme="dark"]) {
+    --paper:#fbf9f1;
+    --white:#fffef8;
+    --line:#d8e1cc;
+    --sage:#edf2e5;
+    --ink:#19372a;
+    --green:#23583d;
+  }
+  .dashboard-header { border-block-end:1px solid var(--line); }
+  .dashboard-header .brand { color:var(--green); }
+  .dashboard-header nav a { border-radius:.45rem; }
+  .dashboard-header nav a:hover { background:var(--sage); }
+  .dashboard-intro { grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); border-radius:1.45rem; margin-block:1rem 1.3rem; }
+  .dashboard-picture { min-height:15rem; background-position:46% center; }
+  .dashboard-picture img { width:clamp(5.5rem,19vw,11rem); }
+  .dashboard-copy { align-self:center; }
+  .dashboard-copy h1 { letter-spacing:0; line-height:1.12; }
+  .dashboard-intent { color:var(--muted); }
+  .dashboard-copy form { margin-top:.8rem; }
+  .dashboard-copy .hero-welcome { margin-block:.35rem 0; font-size:.85rem; }
+  .dashboard-copy .hero-actions [hidden] { display:none; }
+  #orchard { padding-block:1.6rem; background:var(--sage); }
+  #orchard .section-head { text-align:start; margin-block:0 .6rem; }
+  #orchard .section-head h2 { font-size:clamp(1.7rem,5vw,2.45rem); }
+  #orchard .map-actions { margin-block:0 .7rem; }
+  #orchard .station-cards { gap:.85rem; margin-block:.8rem 1.2rem; }
+  #orchard .station-card { background:var(--white); box-shadow:none; padding:0 0 .7rem; border-radius:1rem; gap:.36rem; }
+  #orchard .station-card::before { display:none; }
+  #orchard .station-meta { padding:.55rem .65rem 0; }
+  #orchard .station-card .station-art { border-radius:0; background:var(--station-tint,var(--sage)); }
+  #orchard .station-card h3,#orchard .station-card p { padding-inline:.55rem; }
+  #orchard .station-card .station-link { width:calc(100% - 1.35rem); }
+  [data-theme="dark"] #orchard .station-card .station-art { background:var(--sage); }
+  .dashboard-goals { padding-block:1.05rem; }
+  .dashboard-goals > summary { cursor:pointer; padding:.65rem 0; font-weight:700; }
+  .dashboard-goals > summary:focus-visible { outline:2px solid var(--green); outline-offset:.2rem; }
+  .lesson-hero { border-radius:1.1rem; }
+  .lesson-board > .card { border-radius:1rem; }
+  .lesson-board .lesson-example { border-inline-start:3px solid #9eb083; }
+}
+@media(max-width:660px) {
+  .dashboard-header .header-row { row-gap:.15rem; }
+  .dashboard-header nav a { font-size:.85rem; }
+  .dashboard-intro { grid-template-columns:minmax(0,.63fr) minmax(0,1fr); }
+  .dashboard-copy { padding:.95rem .8rem; }
+  .dashboard-copy h1 { font-size:clamp(1.8rem,6vw,2.65rem); }
+  .dashboard-picture { min-height:12rem; }
+  #orchard .station-card .station-art { height:6.3rem; }
+  #orchard .station-card h3 { line-height:1.22; }
+  #orchard .station-card p { line-height:1.55; }
+}
+@media(max-width:350px) {
+  .dashboard-intro { grid-template-columns:minmax(0,1fr); }
+  .dashboard-picture { min-height:8.5rem; }
+}
+@media(max-width:660px) {
+  .dashboard-header nav { gap:0 .2rem; flex-wrap:wrap; overflow:visible; }
+  .dashboard-header nav a { font-size:.8rem; padding-inline:.22rem; }
+  .dashboard-copy .dashboard-kicker,.dashboard-copy .dashboard-intent { font-size:.83rem; line-height:1.45; }
+  .dashboard-copy .hero-welcome { margin:0; }
+  .dashboard-copy label { display:block; line-height:1.5; margin-block:.25rem; }
+}
