@@ -367,7 +367,8 @@ function station(id) {
     }
     if (stage<=1) {
       const lesson = card(heading("h2","نتعلّم معًا"),
-        paragraph(notes.detail || skill.lesson),player(id),
+        paragraph(notes.detail || skill.lesson),
+        node("details",{class:"lesson-explanation"},node("summary",{},"استمع إلى الشرح"),player(id)),
         node("div",{class:"lesson-example"},heading("h3","مثال تطبيقي"),paragraph(notes.example || skill.example)),
         lessonMedia(id,1));
       if (notes.terms) lesson.append(heading("h3",id === "reading" ? "بطاقات المفردات" : "أمثلة للمراجعة"),
@@ -377,7 +378,7 @@ function station(id) {
         link("طابق الكلمات بمعانيها",screen("game-vocabulary")),
         link("صنّف الأسماء من الآيات",screen("game-verse-nouns"))));
       if (notes.game) lesson.append(link(notes.gameName,screen("game-"+notes.game)));
-      if (notes.situation) lesson.append(node("div",{class:"lesson-example"},heading("h3","موقف التعبير"),
+      if (notes.situation) lesson.append(node("div",{class:"lesson-example expression-situation"},heading("h3","موقف التعبير"),
         paragraph(notes.situation),button("أكمل أحداث القصة",()=>jump(3),true)));
       if (stage===0) learning.append(panel);
       if (stage===1) panel.replaceChildren(title,lesson);
@@ -418,12 +419,15 @@ function station(id) {
         paragraph(diagnosed ? routes[route].support : "اقرأ الشرح وجرب الأمثلة، ثم أكمل التقويم التشخيصي لاختيار التدريب الذي يناسبك."),
         isScore(scoreValue) ? meter(scoreValue,100,"مستواك في المحطة") : null),
       card(heading("h2","المرجع المدرسي"),paragraph("اللغة العربية، الصف الخامس الأساسي، الجزء الأول، الوحدة الأولى، ص "+pages[id]+".")));
-    learning.prepend(bar);
+    const steps = node("details",{class:"lesson-steps",open:stage>1 ? "" : null},
+      node("summary",{},"خطوات المحطة"),bar);
+    if (stage>1) learning.prepend(steps);
     if (stage!==0) learning.append(panel);
     if (stage<=1) learning.append(card(heading("h2","خلاصة المحطة"),paragraph(notes.summary || skill.goal),
       actions(button("تدريب يناسب مستواي",()=>jump(2)),button("اختبر مهارتي",()=>jump(4),true))));
     else learning.append(actions(button("الخطوة السابقة",()=>jump(stage-1),true),
       stage<4 ? button("الخطوة التالية",()=>jump(stage+1)) : null,back()));
+    if (stage<=1) learning.append(steps);
     body.replaceChildren(node("div",{class:"lesson-layout"},learning,sidebar),help);
     if (focus) title.focus();
   }

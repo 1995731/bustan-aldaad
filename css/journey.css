@@ -215,3 +215,22 @@ textarea { resize:vertical; }
 }
 .rafiq-panel h2 { margin:0; font-size:1.35rem; }
 @media print { .rafiq-float { display:none !important; } }
+
+.lesson-steps > summary,.lesson-explanation > summary {
+  width:fit-content; cursor:pointer; min-height:44px; display:list-item;
+  padding:.35rem .65rem; border-radius:.65rem; background:var(--sage); color:var(--green);
+}
+.lesson-explanation { margin:.65rem 0; }
+.lesson-steps { margin-block:.65rem; }
+.lesson-steps .steps { margin-block:.5rem; }
+.lesson-board > .card { margin-block:0 .65rem; }
+.lesson-board > .card h2 { margin-block:0 .25rem; }
+.lesson-board .expression-situation { margin-top:.65rem; }
+.lesson-hero .scene-picture { padding:.5rem; }
+.lesson-hero .scene-picture img { max-height:12rem; }
+@media(max-width:680px) {
+  .lesson-layout { gap:.65rem; }
+  .lesson-sidebar { grid-row:auto; }
+  .lesson-hero { padding:.75rem; }
+  .lesson-board > .card { padding:.8rem; }
+}

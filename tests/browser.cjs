@@ -76,6 +76,7 @@ async function run() {
     assert.equal(saved.diagnostic.skills.handwriting,50);
     assert.equal(saved.routes.handwriting,0);
     await open("sections.html#handwriting");
+    await page.locator(".lesson-steps").evaluate(el=>{el.open=true;});
     await page.locator(".steps button").nth(3).click();
     assert.equal(await page.locator("canvas").count(),1);
     await open("index.html");
@@ -139,6 +140,7 @@ async function run() {
       await page.reload();
       for (const id of skills) {
         await open("sections.html#"+id);
+        await page.locator(".lesson-steps").evaluate(el=>{el.open=true;});
         await page.locator(".steps button").nth(2).click();
         await page.locator(".quiz > h3").waitFor();
         assert.ok((await page.locator(".quiz progress").getAttribute("max")) >= 2);
@@ -146,6 +148,7 @@ async function run() {
     }
 
     await open("sections.html#reading");
+    await page.locator(".lesson-steps").evaluate(el=>{el.open=true;});
     await page.locator(".steps button").nth(1).click();
     await page.locator(".quran-text span").last().waitFor();
     assert.equal(await page.locator(".quran-text span").count(),10);
