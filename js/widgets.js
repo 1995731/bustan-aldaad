@@ -16,11 +16,36 @@ export const button = (text, onclick, secondary = false) =>
 export const img = (src, alt = "", cls = "") => node("img", { src: "assets/images/" + src, alt, class: cls, decoding: "async" });
 export const paragraph = text => node("p", {}, text);
 
+export function rafiq(...guidance) {
+  const summary = node("summary",{},
+    img("identity/rafiq.svg",""),node("span",{},"رفيق الضاد"));
+  const help = node("details",{class:"rafiq-float"},summary,
+    node("div",{class:"rafiq-panel"},node("h2",{},"اسأل رفيق الضاد"),guidance));
+  help.addEventListener("keydown",event=>{
+    if (event.key === "Escape" && help.open) {
+      event.stopPropagation();
+      help.open = false;
+      summary.focus();
+    }
+  });
+  return help;
+}
+
+import { project } from "../content/project.js";
+
 export const audioPath = "assets/audio/quran/surah-al-nahl-05-14.mp3";
-export const [voices, recorded] = await Promise.all([
+const [legacyVoices, legacyRecorded, newVoices, approved, listeningText] = await Promise.all([
   fetch("content/voice.json").then(r => r.json()).catch(() => ({})),
   fetch("content/recorded.json").then(r => r.json()).catch(() => []),
+  fetch("content/new-voice.json").then(r => r.json()).catch(() => ({})),
+  fetch("content/approved-audio.json").then(r => r.json()).catch(() => ({})),
+  fetch("content/listening.txt").then(r => r.ok ? r.text() : "").catch(() => ""),
 ]);
+
+export const hasNewAudio = id => approved[id] === true;
+export const voices = {...legacyVoices, ...Object.fromEntries(Object.entries(newVoices)
+  .filter(([id])=>hasNewAudio(id)).map(([id,value])=>[id,value.text]))};
+export const recorded = [...new Set([...legacyRecorded,...Object.keys(approved).filter(hasNewAudio)])];
 
 export function stopAudio(except) {
   for (const audio of document.querySelectorAll("audio")) {
@@ -31,17 +56,27 @@ window.addEventListener("pagehide", () => stopAudio());
 
 export function player(id, { transcript = true } = {}) {
   const quran = id === "recitation";
-  const text = voices[id];
-  const playable = quran || recorded.includes(id);
+  const text = id === "listening-story" ? listeningText.trim() : voices[id];
+  const playable = quran ? project.recitationApproved : recorded.includes(id);
+  if (quran && !playable) return paragraph("التلاوة موقوفة حتى التحقق من القارئ والرواية وحقوق الاستخدام.");
   if (!playable && (!transcript || !text)) return null;
-  const label = quran ? "تِلَاوَةُ سُورَةِ النَّحْلِ" : "صَوْتُ الْمُعَلِّمَةِ";
+  const role = hasNewAudio(id) ? newVoices[id]?.role : "teacher";
+  const label = quran ? "تلاوة سورة النحل — "+project.reciter : {rafiq:"صوت رفيق الضاد",narrator:"صوت الراوي",teacher:"صوت المعلمة"}[role] || "التسجيل التعليمي";
   const panel = node("div", { class: "voice-panel" });
   if (playable) {
     const audio = node("audio", {
       controls: "", preload: "none", "aria-label": label,
-      src: quran ? audioPath : "assets/audio/wiam/" + id + ".mp3",
+      src: quran ? audioPath : "assets/audio/" + (hasNewAudio(id) ? "approved/" : "wiam/") + id + ".mp3",
       onplay: () => stopAudio(audio),
-      onvolumechange: () => { state.volume = audio.volume; state.muted = audio.muted; save(); },
+      onerror: () => { if (!panel.querySelector("[role=status]")) panel.append(node("p",{role:"status"},"تعذّر تشغيل التسجيل. تحقّق من الاتصال ثم أعد تحميل الصفحة.")); },
+      onvolumechange: () => {
+        const mutedChanged = state.muted !== audio.muted;
+        if (!mutedChanged && state.volume === audio.volume) return;
+        state.volume = audio.volume;
+        state.muted = audio.muted;
+        save();
+        if (mutedChanged) document.dispatchEvent(new Event("bustan:mutechange"));
+      },
     });
     audio.volume = state.volume;
     audio.muted = state.muted;
@@ -55,7 +90,9 @@ export function player(id, { transcript = true } = {}) {
   }
   if (transcript && text) {
     panel.append(node("details", {}, node("summary", {}, "النَّصُّ الْمَكْتُوبُ"),
-      node("div", { class: "transcript" }, text.split(/\n+/).map(paragraph))));
+      node("div", { class: "transcript" }, text.split(/\n+/).map(paragraph)),
+      id === "listening-story" && !hasNewAudio(id) && playable
+        ? paragraph("في التسجيل الحالي يُنطق اسم المسافر «عمر»، وفي النص المعتمد للدرس «عمرو».") : null));
   }
   return panel;
 }
@@ -126,6 +163,14 @@ function questionControls(question, value, change) {
   return area;
 }
 
+function validAnswer(q,value) {
+  if (q.type === "fill") return typeof value === "string" ? value : undefined;
+  if (q.type === "choice") return Number.isInteger(value) && q.answers[value] ? value : undefined;
+  if (!Array.isArray(value)) return undefined;
+  if (q.type === "match") return value.length === q.pairs.length && value.every(x => typeof x === "string") ? value : undefined;
+  return new Set(value).size === value.length && value.every(x => Number.isInteger(x) && q.answers[x]) ? value : undefined;
+}
+
 function complete(q, value) {
   if (q.type === "fill") return Boolean(value?.trim());
   if (q.type === "match") return value?.length === q.pairs.length && value.every(Boolean);
@@ -141,9 +186,10 @@ function correct(q,value) {
 }
 
 export function quiz(questions, config = {}) {
-  const { formal, onDone, feedback, support, resources } = config;
-  const answers = [];
-  let index = 0;
+  const { formal, onDone, feedback, support, resources, draft, onDraft, canProceed } = config;
+  const answers = Array.from({length:questions.length}, (_,i) => validAnswer(questions[i],draft?.answers?.[i]));
+  let index = Number.isInteger(draft?.index) ? Math.max(0,Math.min(questions.length-1,draft.index)) : 0;
+  const persist = () => onDraft?.({index, answers});
   let results = [];
   let checked = false;
   const area = node("div", { class:"quiz card" });
@@ -158,10 +204,13 @@ export function quiz(questions, config = {}) {
     const progress = node("progress",{max:questions.length,value:index+1,"aria-label":"تَقَدُّمُ الْأَسْئِلَةِ"});
     const fields = questionControls(item,answers[index], value => {
       answers[index]=value;
+      persist();
       if (checked) { checked=false; report.replaceChildren(); }
     });
     const controls = node("div", {class:"actions"});
     const following = button(index+1 === questions.length ? (formal ? "مُرَاجَعَةُ الْإِجَابَاتِ" : "عَرْضُ النَّتِيجَةِ") : "التَّالِي", () => {
+      const gate = canProceed?.();
+      if (typeof gate === "string") { report.textContent = gate; return; }
       if (!complete(item,answers[index])) {
         report.textContent="أَكْمِلِ الْإِجَابَةَ قَبْلَ الْمُتَابَعَةِ.";
         return;
@@ -171,11 +220,16 @@ export function quiz(questions, config = {}) {
         return;
       }
       if (index + 1 === questions.length) {
-        if (formal) review();
+        if (formal) {
+          const missing = questions.findIndex((q,i) => !complete(q,answers[i]));
+          if (missing >= 0) { index=missing; persist(); render(); return; }
+          review();
+        }
         else onDone(score(),area);
       } else {
         stopAudio();
         index++;
+        persist();
         checked=false;
         render();
       }
@@ -194,7 +248,7 @@ export function quiz(questions, config = {}) {
         !passed && results[index] >= 2 && support ? paragraph(support) : null,
         voice ? player(voice,{transcript:false}) : null);
     }
-    if (index > 0) controls.append(button("السَّابِقُ", () => { stopAudio(); index--; checked=false; render(); },true));
+    if (index > 0) controls.append(button("السَّابِقُ", () => { stopAudio(); index--; persist(); checked=false; render(); },true));
     if (!formal) controls.append(button("تَحَقَّقْ",checkAnswer,true));
     controls.append(following);
     area.replaceChildren(step,progress,title,resources?.(item),item.audio ? player(item.audio,{transcript:false}) : null,fields,
@@ -205,7 +259,7 @@ export function quiz(questions, config = {}) {
   function review() {
     const title = node("h3",{tabindex:"-1"},"رَاجِعْ إِجَابَاتِكَ");
     const summary = node("ol",{}, questions.map((q,i) => node("li",{},
-      button("السُّؤَالُ " + arabic(i+1),() => { index=i; render(); },true),
+      button("السُّؤَالُ " + arabic(i+1),() => { index=i; persist(); render(); },true),
       node("span",{}, " " + (q.type === "choice" ? q.answers[answers[i]] :
         q.type === "order" ? answers[i].map(n => q.answers[n]).join(" ← ") :
         q.type === "match" ? q.pairs.map(([label],n) => label+" ← "+answers[i][n]).join(" • ") : answers[i])))));

@@ -1,56 +1,76 @@
+import { trees } from "../content/project.js";
 import { skills } from "../content/activities.js";
-import { state, save } from "./progress.js";
-import { node, img, player, stopAudio } from "./widgets.js";
+import { state, save, growth, medals, stars, arabic } from "./progress.js";
+import { node, img, player, stopAudio, hasNewAudio, rafiq, link, paragraph } from "./widgets.js";
 
-document.querySelector(".hero-copy .unit").after(player("welcome"));
-document.querySelector("#orchard .section-head").append(player("map"));
+document.querySelector(".hero-actions").after(node("details",{class:"hero-welcome"},
+  node("summary",{},"استمع إلى الترحيب"),player("welcome")));
+if (hasNewAudio("map")) document.querySelector("#orchard .section-head").append(player("map"));
 const map = document.querySelector("#orchard .wrap");
 if (state.profile?.name) {
   const avatar = Object.hasOwn(skills,state.profile.avatar) ? state.profile.avatar : "reading";
   map.querySelector(".section-head h2").after(node("p",{class:"map-greeting"},img("stations/"+avatar+"-tree.webp"),
     "أَهْلًا بِكَ، ",node("bdi",{},state.profile.name)));
 }
-const mobile = node("details", { class:"map-list" },
-  node("summary", {}, "قَائِمَةُ الْمَحَطَّاتِ وَالثِّمَارِ"),
-  node("ul", {}, Object.entries(skills).map(([id, skill]) =>
-    node("li", {}, img("rewards/" + id + ".webp"),
-      node("a", { href:"sections.html#" + id }, skill.title + " — " + skill.fruit),
-      node("strong", {}, state.mastery[id] ? "مُكْتَمِلَةٌ" : "قَيْدُ التَّعَلُّمِ")))));
-map.append(mobile);
+const cards = document.querySelector("#station-cards");
+for (const [id, name] of Object.entries(trees)) {
+  const [stage, label] = growth(id);
+  const titleId = "station-" + id;
+  const art = img("stations/" + id + "-tree.webp", "", "station-art");
+  art.loading = "lazy";
+  const action = stage === "seed" ? "ابدأ المحطة" : stage === "fruit" ? "راجع المحطة" : "تابع المحطة";
+  cards.append(node("li", {}, node("article", {class:"station-card","aria-labelledby":titleId},
+    node("div",{class:"station-meta"},
+      node("span",{},skills[id].title),
+      node("span",{class:"station-status","data-growth":stage},label)),
+    art,
+    node("h3",{id:titleId},name),
+    node("p",{},skills[id].topic),
+    node("a",{class:"button station-link",href:"sections.html#" + id,"aria-describedby":titleId},
+      action,node("span",{"aria-hidden":"true"},"←")))));
+}
 const container = document.querySelector(".trail");
 for (const anchor of container.querySelectorAll("a")) {
   const id = anchor.hash.slice(1);
-  anchor.setAttribute("aria-label", skills[id].title+"، "+skills[id].fruit+"، "+(state.mastery[id] ? "مُكْتَمِلَةٌ" : "قَيْدُ التَّعَلُّمِ"));
-  anchor.append(img("rewards/"+id+".webp","","map-fruit"));
+  anchor.setAttribute("aria-label", trees[id]+"، "+skills[id].title+"، "+(growth(id)[1]));
+  anchor.dataset.growth = growth(id)[0];
+  if (state.mastery[id]) anchor.append(img("rewards/"+id+".webp","","map-fruit"));
   if (state.mastery[id]) anchor.dataset.mastered = "";
 }
 const mapButtons = node("div",{class:"actions map-actions"},
-  img("rewards/wicker-basket.webp"),
-  node("a",{class:"button",href:"sections.html#diagnostic"},"لِنَكْتَشِفْ مَهَارَاتِنَا"),
-  node("a",{class:"button secondary",href:"sections.html#achievements"},"سَلَّةُ الْإِنْجَازِ"));
-container.before(mapButtons);
+  node("span",{class:"garden-stars","aria-label":arabic(stars())+" نجوم"},"★ "+arabic(stars())),
+  node("a",{class:"button secondary",href:"sections.html#achievements"},"سلة الإنجاز"),
+  node("a",{class:"button secondary",href:"sections.html#diagnostic"},"اكتشف قدراتك"));
+cards.before(mapButtons);
 
-const entry = document.querySelector(".hero-copy > a.button");
+document.querySelector("#journey-progress").value = medals();
+const resume = document.querySelector("#continue");
+if (state.current) resume.href = "sections.html#" + state.current;
+const form = document.querySelector("#welcome-form");
+const nameField = document.querySelector("#learner-name");
+nameField.value = state.profile?.name ?? "";
 const gate = document.querySelector(".gate-transition");
-entry.addEventListener("click", async event => {
-  if (event.button || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
-  stopAudio();
-  if (state.reduced || matchMedia("(prefers-reduced-motion: reduce)").matches || !gate.animate) return;
+form.addEventListener("submit", async event => {
   event.preventDefault();
   if (!gate.hidden) return;
-  gate.hidden=false;
-  await Promise.all(Array.from(gate.querySelectorAll("i"), (door,i) =>
-    door.animate([{transform:"translateX(0)"},{transform:`translateX(${i ? 104 : -104}%)`}],
-      {duration:510,easing:"ease-in-out",fill:"forwards"}).finished.catch(() => {})));
-  location.assign(entry.href);
+  const name = nameField.value.trim();
+  if (name || state.profile) {
+    state.profile = { ...state.profile, name };
+    save();
+  }
+  stopAudio();
+  if (!state.reduced && !matchMedia("(prefers-reduced-motion: reduce)").matches && gate.animate) {
+    gate.hidden = false;
+    await Promise.all(Array.from(gate.querySelectorAll("i"), (door,i) =>
+      door.animate([{transform:"translateX(0)"},{transform:`translateX(${i ? 104 : -104}%)`}],
+        {duration:510,easing:"ease-in-out",fill:"forwards"}).finished.catch(() => {})));
+  }
+  location.assign(form.action);
 });
-const motion = document.querySelector("#motion");
-function syncMotion() {
-  document.documentElement.toggleAttribute("data-reduced", state.reduced);
-  motion.setAttribute("aria-pressed", String(state.reduced));
-}
-motion.addEventListener("click", () => { state.reduced = !state.reduced; save(); syncMotion(); });
-syncMotion();
-
 window.addEventListener("hashchange", () => stopAudio());
 window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });
+
+document.body.append(rafiq(
+  paragraph("أهلًا بك في البستان! إذا كانت هذه زيارتك الأولى، ابدأ بالتقويم التشخيصي لأرشدك إلى التدريب المناسب."),
+  link("اكتشف قدراتك","sections.html#diagnostic"),
+  node("a",{class:"button secondary",href:"#orchard"},"اختر محطة")));

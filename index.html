@@ -6,93 +6,93 @@
   <title>رِحْلَةٌ فِي بُسْتَانِ الضَّادِ</title>
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/journey.css">
+  <link rel="stylesheet" href="css/welcome.css">
   <link rel="icon" href="assets/images/identity/book-tree-logo.webp">
 
   <script type="module" src="js/home.js"></script>
+<link rel="stylesheet" href="css/settings.css">
+<script type="module" src="js/settings.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">تَخَطَّ إِلَى الْمُحْتَوَى</a>
-<header class="site-header">
-  <div class="wrap header-row">
-    <a class="brand" href="./"><img src="assets/images/identity/book-tree-logo.webp" alt="" width="48" height="48"><span>بُسْتَانُ الضَّادِ</span></a>
-    <nav aria-label="التَّنَقُّلُ الرَّئِيسِيُّ">
-      <a href="./#orchard">خَرِيطَةُ الْبُسْتَانِ</a>
-      <a href="teacher.html">دَلِيلُ الْمُعَلِّمِ</a>
-      <button id="motion" class="quiet" type="button" aria-pressed="false">تَقْلِيلُ الْحَرَكَةِ</button>
-    </nav>
-  </div>
-</header>
 <main id="main" tabindex="-1">
-  <section class="wrap hero" aria-labelledby="title">
-    <div class="hero-copy">
-      <p class="eyebrow">اللُّغَةُ الْعَرَبِيَّةُ <span aria-hidden="true">•</span> الْمِنْهَاجُ الْفِلَسْطِينِيُّ</p>
-      <h1 id="title">رِحْلَةٌ فِي<br><em>بُسْتَانِ الضَّادِ</em></h1>
-      <div class="unit">
-        <p>وَحْدَةُ عَظَمَةِ الْخَالِقِ</p>
-        <p>الصَّفُّ الْخَامِسُ الْأَسَاسِيُّ</p>
-      </div>
-      <a class="button" href="sections.html#profile">لِنَبْدَأْ رِحْلَتَنَا <span aria-hidden="true">←</span></a>
-      <div class="credits"><div><span>إِعْدَادُ الطَّالِبَةِ</span><strong>فَاطِمَةُ نَعِيمُ قَبْلَانَ</strong></div><div><span>إِشْرَافُ الْأُسْتَاذِ الدُّكْتُورِ</span><strong>مَجْدِي عَقْلٌ</strong></div></div>
+  <section class="welcome" aria-labelledby="title">
+    <div class="welcome-cover">
+      <img class="welcome-art" src="assets/images/references/welcome-mockup.jpg" width="1792" height="2390" alt="معلمة تحمل كتابًا في بستان يطل على القدس">
+      <h1 class="visually-hidden" id="title">رحلة في بستان الضاد</h1>
+      <p class="visually-hidden">من الفقد التعليمي إلى الإتقان اللغوي. اللغة العربية للصف الخامس الأساسي، الوحدة الأولى: عظمة الخالق.</p>
+      <nav aria-label="أدوات الترحيب">
+        <button id="mute" class="cover-control cover-audio" type="button" aria-label="كتم الصوت" aria-pressed="false"></button>
+        <a class="cover-control cover-guide" href="teacher-guide.html" aria-label="دليل المعلم"></a>
+        <button class="cover-control cover-settings" type="button" data-settings aria-label="الإعدادات" aria-haspopup="dialog"></button>
+      </nav>
+      <form class="welcome-form" id="welcome-form" action="sections.html#story">
+        <div class="welcome-name">
+          <label class="visually-hidden" for="learner-name">اسم الطالب (اختياري)</label>
+          <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="7" r="4"/><path d="M4 22v-1a8 8 0 0 1 16 0v1Z"/></svg>
+          <input id="learner-name" autocomplete="off" maxlength="32" placeholder="اكتب اسمك هنا…">
+        </div>
+        <button class="cover-control cover-start" id="start-story" type="submit"><span class="visually-hidden">ابدأ رحلتك في البستان</span></button>
+      </form>
     </div>
-    <div class="hero-visual">
-      <span class="butterfly butterfly-one" aria-hidden="true"></span>
-      <span class="butterfly butterfly-two" aria-hidden="true"></span>
-      <span class="orchard-blooms" aria-hidden="true"></span>
-      <img class="teacher" src="assets/images/identity/cartoon-teacher.webp" alt="مُعَلِّمَةٌ تَحْمِلُ كِتَابًا أَخْضَرَ عَلَيْهِ رَسْمُ شَجَرَةٍ">
+    <div class="welcome-support wrap">
+      <p class="motto">معًا نعيد الحياة إلى اللغة العربية</p>
+      <div class="actions hero-actions"><a class="button secondary" id="continue" href="sections.html#diagnostic">تابع رحلتك</a>
+        <a class="button secondary" href="#orchard">خريطة البستان</a></div>
+      <p><label for="journey-progress">تقدمك في الرحلة</label> <progress id="journey-progress" value="0" max="6"></progress></p>
+      <div class="credits"><p>إعداد الطالبة: فاطمة نعيم قبلان</p><p>إشراف الأستاذ الدكتور: مجدي عقل</p></div>
     </div>
   </section>
   <section class="orchard" id="orchard" aria-labelledby="map-title">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="map-title">خَرِيطَةُ الْبُسْتَانِ</h2>
-        <p>اِبْدَأْ مِنْ بَوَّابَةِ الْبُسْتَانِ وَاخْتَرْ مَحَطَّةً عَلَى الْمَسَارِ.</p>
+        <h2 id="map-title">محطات البستان</h2>
+        <p>اختر شجرة لتبدأ التعلّم أو تتابع من حيث توقفت.</p>
       </div>
-      <nav class="trail" aria-label="مَحَطَّاتُ الْبُسْتَانِ">
+      <ol id="station-cards" class="station-cards" aria-label="المحطات الست"></ol>
+      <details class="garden-map">
+        <summary>شاهد خريطة البستان المصوّرة</summary>
+        <nav class="trail" aria-label="مَحَطَّاتُ الْبُسْتَانِ">
         <ol>
         <li style="--x:79%; --y:79%">
           <a href="sections.html#listening">
             <img src="assets/images/stations/listening-tree.webp" alt="" loading="lazy">
-            <span><b>١</b>الِاسْتِمَاعُ</span>
+            <span><b>١</b>شجرة العطاء</span>
           </a>
         </li>
         <li style="--x:25%; --y:73%">
           <a href="sections.html#reading">
             <img src="assets/images/stations/reading-tree.webp" alt="" loading="lazy">
-            <span><b>٢</b>الْقِرَاءَةُ</span>
-          </a>
-        </li>
-        <li style="--x:74%; --y:61%">
-          <a href="sections.html#comprehension">
-            <img src="assets/images/stations/comprehension-tree.webp" alt="" loading="lazy">
-            <span><b>٣</b>الْفَهْمُ وَالِاسْتِيعَابُ</span>
+            <span><b>٢</b>شجرة النعم</span>
           </a>
         </li>
         <li style="--x:27%; --y:52%">
           <a href="sections.html#grammar">
             <img src="assets/images/stations/grammar-tree.webp" alt="" loading="lazy">
-            <span><b>٤</b>الْقَوَاعِدُ اللُّغَوِيَّةُ</span>
+            <span><b>٣</b>شجرة الكلمات</span>
           </a>
         </li>
         <li style="--x:73%; --y:42%">
           <a href="sections.html#spelling">
             <img src="assets/images/stations/spelling-tree.webp" alt="" loading="lazy">
-            <span><b>٥</b>الْإِمْلَاءُ</span>
+            <span><b>٤</b>شجرة الشمس والقمر</span>
           </a>
         </li>
         <li style="--x:30%; --y:33%">
           <a href="sections.html#handwriting">
             <img src="assets/images/stations/handwriting-tree.webp" alt="" loading="lazy">
-            <span><b>٦</b>الْخَطُّ</span>
+            <span><b>٥</b>شجرة الحروف</span>
           </a>
         </li>
         <li style="--x:56%; --y:17%">
           <a href="sections.html#expression">
             <img src="assets/images/stations/expression-tree.webp" alt="" loading="lazy">
-            <span><b>٧</b>التَّعْبِيرُ</span>
+            <span><b>٦</b>شجرة الإبداع</span>
           </a>
         </li>
         </ol>
-      </nav>
+        </nav>
+      </details>
     </div>
   </section>
   <section class="wrap destinations" aria-labelledby="dest-title">
@@ -101,12 +101,12 @@
       <li><a href="sections.html#games"><img src="assets/images/scenes/orchard-puzzles.webp" alt="" loading="lazy"><span>وَاحَةُ الْأَلْعَابِ التَّعْلِيمِيَّةِ</span><i aria-hidden="true">←</i></a></li>
       <li><a href="sections.html#achievements"><img src="assets/images/rewards/wicker-basket.webp" alt="" loading="lazy"><span>سَلَّةُ الْإِنْجَازِ</span><i aria-hidden="true">←</i></a></li>
       <li><a href="sections.html#assessment"><img src="assets/images/sections/assessment-checklist.webp" alt="" loading="lazy"><span>التَّقْوِيمُ الْخِتَامِيُّ</span><i aria-hidden="true">←</i></a></li>
-      <li><a href="teacher.html"><img src="assets/images/sections/teachers-guide.webp" alt="" loading="lazy"><span>دَلِيلُ الْمُعَلِّمِ</span><i aria-hidden="true">←</i></a></li>
+      <li><a href="teacher-guide.html"><img src="assets/images/sections/teachers-guide.webp" alt="" loading="lazy"><span>دَلِيلُ الْمُعَلِّمِ</span><i aria-hidden="true">←</i></a></li>
       <li><a href="about.html"><img src="assets/images/sections/project-laptop.webp" alt="" loading="lazy"><span>عَنِ الْمَشْرُوعِ</span><i aria-hidden="true">←</i></a></li>
     </ul>
   </section>
 </main>
-<footer class="site-footer"><div class="wrap footer-row"><span>رِحْلَةٌ فِي بُسْتَانِ الضَّادِ</span><a href="about.html">عَنِ الْمَشْرُوعِ</a></div></footer>
+<footer class="site-footer"><div class="wrap footer-row"><span>رِحْلَةٌ فِي بُسْتَانِ الضَّادِ</span><a href="about.html">عن المشروع</a><a href="references.html">المراجع والمصادر</a><a href="sections.html#results">تقرير الأداء</a></div></footer>
   <div class="gate-transition" hidden aria-hidden="true"><i></i><i></i></div>
 </body>
 </html>
